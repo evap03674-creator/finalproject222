@@ -1,0 +1,27 @@
+class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.mood = 50
+
+    def play(self):
+        self.mood = self.mood + 20
+        if self.mood > 100:
+            self.mood = 100
+        print(self.name, "грається. Настрій:", self.mood)
+
+
+class Human:
+    def __init__(self, name):
+        self.name = name
+        self.mood = 40
+
+    def play_with_dog(self, dog):
+        self.mood = self.mood + 15
+        if self.mood > 100:
+            self.mood = 100
+        dog.play()
+        print(self.name, "грається з собакою. Настрій:", self.mood)
+
+dog = Pet("Макс")
+human = Human("Саша")
+human.play_with_dog(dog)
